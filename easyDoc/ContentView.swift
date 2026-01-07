@@ -11,7 +11,7 @@ struct ContentView: View {
             } else if !isAuthenticated {
                 LoginView(isAuthenticated: $isAuthenticated)
             } else {
-                MainTabView()
+                MainTabView(isAuthenticated: $isAuthenticated)
             }
         }
     }

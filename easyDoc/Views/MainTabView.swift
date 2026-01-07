@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @Binding var isAuthenticated: Bool
+
     var body: some View {
         TabView {
             HomeView()
@@ -18,7 +20,7 @@ struct MainTabView: View {
                     Label("Chat", systemImage: "message")
                 }
             
-            ProfileView()
+            ProfileView(isAuthenticated: $isAuthenticated)
                 .tabItem {
                     Label("Profile", systemImage: "person")
                 }

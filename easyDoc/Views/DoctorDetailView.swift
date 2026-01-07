@@ -16,11 +16,15 @@ struct DoctorDetailView: View {
                         Spacer()
                         HStack {
                             Spacer()
-                            Image(systemName: doctor.imageName)
-                                .resizable()
-                                .scaledToFit()
-                                .frame(height: 200)
-                                .foregroundColor(AppColors.primary)
+                            AsyncImage(url: URL(string: doctor.imageUrl)) { image in
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fill)
+                            } placeholder: {
+                                Color.gray.opacity(0.3)
+                            }
+                            .frame(height: 200)
+                            .clipped()
                             Spacer()
                         }
                     }

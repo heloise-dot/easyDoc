@@ -100,13 +100,17 @@ struct DoctorCard: View {
     
     var body: some View {
         HStack(spacing: 15) {
-            Image(systemName: doctor.imageName)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 80, height: 80)
-                .background(AppColors.secondary)
-                .cornerRadius(12)
-                .foregroundColor(AppColors.primary)
+            AsyncImage(url: URL(string: doctor.imageUrl)) { image in
+                image
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+            } placeholder: {
+                Color.gray.opacity(0.3)
+            }
+            .frame(width: 80, height: 80)
+            .clipped()
+            .background(AppColors.secondary)
+            .cornerRadius(12)
             
             VStack(alignment: .leading, spacing: 5) {
                 Text(doctor.name)

@@ -6,12 +6,17 @@ struct ChatListView: View {
             List(MockData.doctors) { doctor in
                 NavigationLink(destination: ChatDetailView(doctor: doctor)) {
                     HStack(spacing: 15) {
-                        Image(systemName: doctor.imageName)
-                            .resizable()
-                            .frame(width: 50, height: 50)
-                            .background(AppColors.secondary)
-                            .cornerRadius(25)
-                            .foregroundColor(AppColors.primary)
+                        AsyncImage(url: URL(string: doctor.imageUrl)) { image in
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fill)
+                        } placeholder: {
+                            Color.gray.opacity(0.3)
+                        }
+                        .frame(width: 50, height: 50)
+                        .clipped()
+                        .background(AppColors.secondary)
+                        .cornerRadius(25)
                         
                         VStack(alignment: .leading) {
                             Text(doctor.name)

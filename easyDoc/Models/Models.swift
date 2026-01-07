@@ -17,7 +17,7 @@ struct Doctor: Identifiable, Codable {
     let about: String
     let patients: Int
     let experience: Int
-    let imageName: String // Using system images for now if assets not available
+    let imageUrl: String // Unsplash URL
 }
 
 struct Appointment: Identifiable, Codable {
@@ -46,9 +46,9 @@ struct Category: Identifiable {
 // Mock Data
 class MockData {
     static let doctors = [
-        Doctor(id: UUID(), name: "Dr. Jack Pearson", specialty: "Dentist", location: "New York, USA", rating: 4.8, reviews: 120, price: 200, about: "Dr. Jack Pearson is a highly skilled dentist...", patients: 1500, experience: 10, imageName: "person.fill.checkmark"),
-        Doctor(id: UUID(), name: "Dr. Emily Carter", specialty: "Cardiologist", location: "London, UK", rating: 4.9, reviews: 320, price: 350, about: "Specialist in heart health...", patients: 2000, experience: 15, imageName: "heart.fill"),
-        Doctor(id: UUID(), name: "Dr. Sarah Thompson", specialty: "Neurologist", location: "Chicago, USA", rating: 4.7, reviews: 90, price: 280, about: "Expert in brain disorders...", patients: 800, experience: 8, imageName: "brain.head.profile"),
+        Doctor(id: UUID(), name: "Dr. Jack Pearson", specialty: "Dentist", location: "New York, USA", rating: 4.8, reviews: 120, price: 200, about: "Dr. Jack Pearson is a highly skilled dentist...", patients: 1500, experience: 10, imageUrl: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"),
+        Doctor(id: UUID(), name: "Dr. Emily Carter", specialty: "Cardiologist", location: "London, UK", rating: 4.9, reviews: 320, price: 350, about: "Specialist in heart health...", patients: 2000, experience: 15, imageUrl: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"),
+        Doctor(id: UUID(), name: "Dr. Sarah Thompson", specialty: "Neurologist", location: "Chicago, USA", rating: 4.7, reviews: 90, price: 280, about: "Expert in brain disorders...", patients: 800, experience: 8, imageUrl: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"),
     ]
     
     static let categories = [

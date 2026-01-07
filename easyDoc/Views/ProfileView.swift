@@ -1,19 +1,24 @@
 import SwiftUI
 
 struct ProfileView: View {
+    @Binding var isAuthenticated: Bool
+
     var body: some View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
                     // Profile Header
                     VStack {
-                        Image(systemName: "person.circle.fill")
-                            .resizable()
-                            .frame(width: 100, height: 100)
-                            .foregroundColor(AppColors.primary)
-                            .background(Color.white)
-                            .clipShape(Circle())
-                            .shadow(radius: 5)
+                        AsyncImage(url: URL(string: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80")) { image in
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fill)
+                        } placeholder: {
+                            Color.gray.opacity(0.3)
+                        }
+                        .frame(width: 100, height: 100)
+                        .clipShape(Circle())
+                        .shadow(radius: 5)
                         
                         Text("James Anderson")
                             .font(.title2)
@@ -46,6 +51,9 @@ struct ProfileView: View {
                     
                     Button(action: {
                         // Logout Action
+                        withAnimation {
+                            isAuthenticated = false
+                        }
                     }) {
                         Text("Logout")
                             .foregroundColor(.red)
